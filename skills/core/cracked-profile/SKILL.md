@@ -21,6 +21,8 @@ CRACKED_DIR="${CRACKED_HOME:-$HOME/.cracked}"
 
 Resolve it with the shell once per session (`echo "${CRACKED_HOME:-$HOME/.cracked}"`) and use the absolute path from then on. Create it if missing. Layout:
 
+For cross-system sync, the user can place this directory in a synced folder and link `~/.cracked` to it on each machine, or set `CRACKED_HOME` to the synced directory on each machine. Keep using the resolved data directory for all reads and writes; do not create a separate local copy. On a new machine, check for existing data before linking or changing the location, and never overwrite it without asking.
+
 | Path | Owner | Contents |
 |---|---|---|
 | `profile.md` | this skill | Who the candidate is and what they are aiming for |
@@ -118,7 +120,7 @@ Fix next:  <the single highest-leverage thing to improve>
 
 ## Your data and privacy
 
-Everything cracked saves lives in the data directory on your machine: your profile, journal, plan, story bank, resume drafts, offer analyses, outreach tracker, rejection notes and company briefs. It's plain Markdown. Nothing is uploaded by cracked itself. The only network traffic is your agent's normal traffic to its model provider, plus downloads of the public company-question dataset (and web lookups if your agent has a web tool). To delete everything, remove the directory (`rm -r ~/.cracked`, or your `CRACKED_HOME`). Tell the user this once, the first time you create the profile.
+Everything cracked saves lives in the data directory: your profile, journal, plan, story bank, resume drafts, offer analyses, outreach tracker, rejection notes and company briefs. It's plain Markdown. Cracked does not upload it directly, but a cloud-synced data directory is uploaded by the sync provider. The agent may also contact its model provider, download the public company-question dataset, or perform web lookups. Deleting the data directory deletes its contents, including synced copies; if `~/.cracked` is a symlink, removing the link alone does not delete the data. Tell the user this once, the first time you create the profile.
 
 ## Honesty rules (apply to every cracked skill)
 
